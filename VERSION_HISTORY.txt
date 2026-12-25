@@ -1,0 +1,47 @@
+VERSION HISTORY
+
+0.2 - some human touches, with "ISSUES.MD" added, this added, "PERMISSION.MD" updated.
+Additionally, one line in prefs.c was changed.
+
+Claude changed this line (under prefs.c):
+/* GetIndString(131, 1): the name ClearScores puts in every slot. */
+static void default_name(uint8_t *out)
+{
+    static const char fallback[] = "Hector";
+    ResData r;
+    if (res_get(FOURCC("STR#"), 131, &r) == 0 && r.size > 3 && be16(r.data) > 0 && 3u + r.data[2] <= r.size) {
+        memcpy(out, r.data + 2, 1u + r.data[2]);
+        return;
+    }
+    out[0] = (uint8_t)(sizeof fallback - 1);
+    memcpy(out + 1, fallback, sizeof fallback - 1);
+}
+
+...to this:
+
+/* GetIndString(out, 131, index): string 1 ("Hector") is the name ClearScores
+ * puts in every slot; string 4 ("Fungus Mungus") is a new file's default
+ * player name. */
+static void str131(uint8_t *out, int index, const char *fallback)
+{
+    ResData r;
+    if (res_get(FOURCC("STR#"), 131, &r) == 0 && r.size >= 2 && be16(r.data) >= index) {
+        size_t o = 2;
+        for (int i = 1; i < index && o < r.size; i++) o += 1u + r.data[o];
+        if (o < r.size && o + 1u + r.data[o] <= r.size) {
+            memcpy(out, r.data + o, 1u + r.data[o]);
+            return;
+        }
+    }
+    out[0] = (uint8_t)strlen(fallback);
+    memcpy(out + 1, fallback, out[0]);
+}
+
+
+static void default_name(uint8_t *out) { str131(out, 1, "Hector"); }
+
+This was to help clear high scores.
+
+...Finally, the name of the project was changed to "NotCentipede", for both differentiating it from other ports of Apeiron, for avoiding trademark reasons, and to keep this project unique. It of course refers to Atari's "Centipede" (© 1981 Atari Inc., owned by Atari Interactive Inc. today), of which Apeiron is based on.
+
+0.1 - initial build, dated 12/24/2026 6:22 pm.
