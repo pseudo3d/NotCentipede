@@ -1,6 +1,6 @@
-# Apeiron port
+# NotCentipede
 
-A port of Ambrosia Software's Apeiron (classic Mac OS, 1995) to modern
+A Claude-assisted port (yes, this is made with AI) of Ambrosia Software's Apeiron (classic Mac OS, 1995) to modern
 systems, written in C11 on SDL3. It targets Windows x64 first, with macOS
 and Linux built from the same code. See [PERMISSION.md](PERMISSION.md).
 
