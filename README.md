@@ -1,8 +1,6 @@
 # NotCentipede
 
-A Claude-assisted port (yes, this is made with AI) of Ambrosia Software's Apeiron (classic Mac OS, 1995) to modern
-systems, written in C11 on SDL3. It targets Windows x64 first, with macOS
-and Linux built from the same code. See [PERMISSION.md](PERMISSION.md).
+A Claude-assisted port (yes, this is made with AI) of Ambrosia Software's Apeiron (classic Mac OS, 1995) to modern systems, written in C11 on SDL3. It targets Windows x64 first, with macOS and Linux built from the same code. See [PERMISSION.md](PERMISSION.md). It is still in a "beta" state and is not a 100% done version of the game you played years ago. (See "Known Issues" at the bottom).
 
 **No game data is included.** You need your own copy of Apeiron 1.0.3.
 Players using a packaged build only need [docs/PLAYING.md](docs/PLAYING.md),
@@ -97,3 +95,14 @@ exists.
 
 See [docs/PORTING.md](docs/PORTING.md) for how the port is put together and
 how to repeat the reverse-engineering steps.
+
+## Known Issues
+Essentially this is a public beta, hence the "0.1" version.
+
+- There is no full screen mode yet, only windowed mode
+- Some of the in-game instructions can look blurry when loading
+- The GUI also looks a bit blurry.
+- No pause screen comes up (but it will pause, hit Caps Lock or P)
+- SheepShaver has a different alpha than what the game's code actually has, so it will look a bit different. I haven't tested this with Basilisk II.
+- Only version 1.0.3 is accepted, though I haven't checked if it can extract 1.0.2 or earlier.
+- Not easy to set up unless you already have it set up in a Mac emulator.
